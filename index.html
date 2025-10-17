@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ব্যাডমিন্টন খেলার সরঞ্জাম কেনার প্রতিবেদন</title>
+    <!-- স্টাইলিং এর জন্য CSS কোড -->
+    <style>
+        /* ফন্ট এবং বেসিক স্টাইল */
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: #eef2f7; /* ব্যাকগ্রাউন্ড কালার পরিবর্তন করা হয়েছে */
+            color: #333;
+            margin: 0;
+            padding: 15px; /* মোবাইলের জন্য প্যাডিং কমানো হয়েছে */
+            line-height: 1.6;
+        }
+
+        /* মূল কন্টেইনার */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 20px; /* কন্টেইনারের প্যাডিং */
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        /* হেডার বা শিরোনাম */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 20px;
+        }
+
+        header h1 {
+            color: #0056b3;
+            margin: 0;
+            font-size: 1.8em; /* মোবাইলের জন্য সাইজ কিছুটা কমানো হয়েছে */
+        }
+
+        header p {
+            color: #555;
+            font-size: 1.1em;
+        }
+        
+        /* প্রতিটি সেকশনের জন্য নতুন 'কার্ড' বা 'বক্স' স্টাইল */
+        .section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background-color: #fff;
+            border: 1px solid #e9ecef; /* হালকা বর্ডার যোগ করা হয়েছে */
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* হালকা ছায়া যোগ করা হয়েছে */
+            transition: box-shadow 0.3s ease;
+        }
+        .section:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* হোভার ইফেক্ট */
+        }
+
+        .section h2 {
+            color: #0056b3;
+            margin-top: 0;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+
+        /* খরচের তালিকার স্টাইল */
+        .expense-list {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .expense-list li {
+            padding: 12px 5px;
+            border-bottom: 1px dashed #ccc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1em;
+        }
+        .expense-list li:last-child {
+            border-bottom: none;
+        }
+        .expense-list span {
+            font-weight: 600;
+            color: #28a745;
+            background-color: #eaf6ec;
+            padding: 3px 8px;
+            border-radius: 5px;
+        }
+
+        /* মোট খরচের হাইলাইট */
+        .total-cost {
+            text-align: right;
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #dc3545;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fff3f3;
+            border-radius: 5px;
+            border: 1px solid #ffcccc;
+        }
+        
+        /* ব্যক্তিগত নোটের জন্য স্টাইল */
+        .personal-note {
+            background-color: #fffbe6;
+            border-left: 5px solid #ffeeba;
+            color: #856404;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        /* টেবিলকে রেসপন্সিভ করার জন্য র‍্যাপার */
+        .table-wrapper {
+            overflow-x: auto; /* মোবাইলে টেবিল বড় হলে পাশাপাশি স্ক্রল হবে */
+        }
+        
+        /* কন্ট্রিবিউটরদের টেবিলের স্টাইল */
+        .contributor-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            min-width: 500px; /* একটি সর্বনিম্ন প্রস্থ নির্ধারণ করা হয়েছে */
+        }
+
+        .contributor-table th, .contributor-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .contributor-table thead {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .contributor-table tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        /* ফুটারে মোট হিসাব */
+        .summary-row td {
+            background-color: #e9ecef;
+            color: #495057;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        .remaining-amount { color: #dc3545; }
+        .collected-amount { color: #28a745; }
+
+        /* মিডিয়া কোয়েরি: ছোট স্ক্রিনের জন্য স্টাইল পরিবর্তন */
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .container { padding: 15px; }
+            header h1 { font-size: 1.6em; }
+            .section { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>🏸 এলাকার ব্যাডমিন্টন খেলার প্রতিবেদন 🏸</h1>
+            <p>আমাদের সবার অংশগ্রহণে খেলাধুলার সরঞ্জাম কেনার স্বচ্ছ হিসাব।</p>
+        </header>
+
+        <main>
+            <section class="section">
+                <h2>খরচের বিবরণ</h2>
+                <ul class="expense-list">
+                    <li>ব্যাডমিন্টন র‍্যাকেট (৩টি) <span>১৫০০ টাকা</span></li>
+                    <li>ব্যাডমিন্টন নেট <span>৫০০ টাকা</span></li>
+                    <li>ফেদার/ফুল (এক বক্স) <span>৪৮০ টাকা</span></li>
+                </ul>
+                <div class="total-cost">
+                    সবার জন্য মোট খরচ: <span id="group-total-cost"></span>
+                </div>
+                <div class="personal-note">
+                    <strong>বিশেষ দ্রষ্টব্য:</strong> পারভেজ তার ব্যক্তিগত র‍্যাকেটটি (দাম: ১৫০০-২০০০ টাকা) নিজের খরচে কিনবে। তাই এই খরচটি আমাদের মোট হিসাবের মধ্যে ধরা হয়নি।
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>চাঁদা সংগ্রহের নিয়মাবলী</h2>
+                <p>আমাদের মোট খরচকে কয়েকটি ভাগে ভাগ করা হয়েছে যাতে সবার উপর চাপ কমে।</p>
+                <ul>
+                    <li><strong>র‍্যাকেট কেনা:</strong> যে ৩ জন র‍্যাকেট কিনবে, তারা জনপ্রতি <strong>৫০০ টাকা</strong> করে দেবে।</li>
+                    <li><strong>নেট ও ফেদার:</strong> বাকি যে ১০০০ টাকার (প্রায়) সরঞ্জাম কেনা হবে, তার জন্য বাকি খেলোয়াড়রা জনপ্রতি <strong>১৫০-২০০ টাকা</strong> করে দিয়ে পরিশোধ করবে।</li>
+                </ul>
+            </section>
+
+            <section class="section">
+                <h2>চাঁদা দাতাদের তালিকা</h2>
+                <p>এখন পর্যন্ত যারা টাকা দিয়েছে এবং তাদের টাকা দিয়ে কী কেনা হয়েছে তার একটি নমুনা তালিকা নিচে দেওয়া হলো।</p>
+                <div class="table-wrapper">
+                    <table class="contributor-table">
+                        <thead>
+                            <tr>
+                                <th>ক্রমিক নং</th>
+                                <th>নাম</th>
+                                <th>টাকার পরিমাণ</th>
+                                <th>টাকা দিয়ে কী কেনা হয়েছে</th>
+                            </tr>
+                        </thead>
+                        <tbody id="contributor-list-body"></tbody>
+                        <tfoot>
+                            <tr class="summary-row">
+                                <td colspan="2">মোট জমা হয়েছে</td>
+                                <td colspan="2" class="collected-amount" id="total-collected"></td>
+                            </tr>
+                            <tr class="summary-row">
+                                <td colspan="2">এখনও প্রয়োজন</td>
+                                <td colspan="2" class="remaining-amount" id="amount-remaining"></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // --- ডেটা এবং হিসাবের অংশ ---
+
+            const RACKET_PRICE_PER_PIECE = 500;
+            const TOTAL_RACKETS = 3;
+            const NET_PRICE = 500;
+            const FEATHER_PRICE = 480;
+
+            const groupTotalExpense = (RACKET_PRICE_PER_PIECE * TOTAL_RACKETS) + NET_PRICE + FEATHER_PRICE;
+
+            // *** শুধুমাত্র এই তালিকাটি পরিবর্তন করলেই সব হিসাব অটোমেটিক আপডেট হবে ***
+            const contributors = [
+                { name: 'xxxx', amount: 00, purpose: 'র‍্যাকেট কেনার জন্য' },
+                { name: 'xxxx', amount: 00, purpose: 'র‍্যাকেট কেনার জন্য' },
+                { name: 'xxxx', amount: 00, purpose: 'র‍্যাকেট কেনার জন্য' },
+                { name: 'xxxxx', amount: 00, purpose: 'নেট ও ফেদার ফান্ড' },
+                { name: 'xxxx', amount: 00, purpose: 'নেট ও ফেদার ফান্ড' },
+                // এখানে নতুন কন্ট্রিবিউটর যোগ করতে পারেন নিচের ফরম্যাটে:
+                // { name: 'নতুন নাম', amount: ২০০, purpose: 'নেট ও ফেদার ফান্ড' },
+            ];
+
+            // --- HTML এ ডেটা দেখানোর অংশ ---
+
+            // ১. মোট খরচ ওয়েবসাইটে দেখানো হচ্ছে
+            document.getElementById('group-total-cost').textContent = `${groupTotalExpense} টাকা`;
+
+            // ২. কন্ট্রিবিউটরদের তালিকা তৈরি এবং ওয়েবসাইটে দেখানো হচ্ছে
+            const tableBody = document.getElementById('contributor-list-body');
+            let totalCollectedAmount = 0;
+
+            contributors.forEach((contributor, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${contributor.name}</td>
+                    <td>${contributor.amount} টাকা</td>
+                    <td>${contributor.purpose}</td>
+                `;
+                tableBody.appendChild(row);
+                totalCollectedAmount += contributor.amount;
+            });
+
+            // ৩. মোট জমা এবং বাকি টাকার হিসাব ওয়েবসাইটে দেখানো হচ্ছে (সম্পূর্ণ অটোমেটিক)
+            const remainingAmount = groupTotalExpense - totalCollectedAmount;
+            document.getElementById('total-collected').textContent = `${totalCollectedAmount} টাকা`;
+            document.getElementById('amount-remaining').textContent = `${remainingAmount} টাকা`;
+
+        });
+    </script>
+</body>
+</html>
